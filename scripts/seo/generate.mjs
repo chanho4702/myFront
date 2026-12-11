@@ -86,7 +86,7 @@ export function buildLlmsTxt(origin) {
     '',
     ...AI_AGENT.scenarios.map((s) => `- ${s}`),
     '',
-    link('AI Agent 제품 소개', `/products/${AI_AGENT.slug}`, '활용 시나리오와 연결하는 법'),
+    link('WorkMate 제품 소개', `/products/${AI_AGENT.slug}`, '활용 시나리오와 연결하는 법'),
     link(AI_AGENT.guide.title, AI_AGENT.guide.path, '토큰 발급과 API 호출 방법'),
     '',
     '## 문서',

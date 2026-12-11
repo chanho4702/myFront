@@ -56,14 +56,14 @@ export interface Product {
 }
 
 /**
- * 제품은 넷이다 — 문서(WIKI)·이슈(ALM)·그 둘을 다루는 AI 에이전트(AI Agent)·
- * 셋이 올라가는 플랫폼. 디자인 시스템은 제품이 아니라 공유 레이어라 /tech 에서만 다룬다.
+ * 제품은 넷이다 — 문서(WorkPage)·이슈(WorkTrack)·그 둘을 다루는 AI 에이전트(WorkMate)·
+ * 셋이 올라가는 플랫폼(WorkBase). 이름은 2026-12-11 확정이고, slug 는 외부 링크·SEO 보존을 위해 옛 값 그대로 둔다. 디자인 시스템은 제품이 아니라 공유 레이어라 /tech 에서만 다룬다.
  */
 export const products: Product[] = [
   {
     slug: 'ai-agent',
-    name: 'AI Agent',
-    tagline: 'MCP 로 위키·ALM 을 직접 다루는 AI 팀원',
+    name: 'WorkMate',
+    tagline: 'MCP 로 WorkPage·WorkTrack 을 직접 다루는 AI 팀원',
     summary:
       'Claude Code 나 Codex 같은 AI 코딩 에이전트를 플랫폼에 붙이는 통로입니다. 에이전트는 채팅 밖에서 실제로 이슈를 만들고 상태를 옮기고 위키에 작업 보고서를 씁니다. 모든 기록은 사람 계정이 아니라 그 에이전트의 페르소나 명의로 남습니다.',
     spec: [
@@ -88,7 +88,7 @@ export const products: Product[] = [
       { label: '개인 API 토큰', href: '/app/tokens' },
     ],
     metaDescription:
-      'AI 코딩 에이전트를 MCP 로 위키·ALM 에 붙여 이슈를 맡기고, 회의록과 액션 아이템을 남기고, 백로그를 정리하고, 문서를 최신화합니다. 도구 27종 · 페르소나 명의 기록 · 승인 게이트. 연결은 세 단계면 됩니다.',
+      'AI 코딩 에이전트를 MCP 로 WorkPage·WorkTrack 에 붙여 이슈를 맡기고, 회의록과 액션 아이템을 남기고, 백로그를 정리하고, 문서를 최신화합니다. 도구 27종 · 페르소나 명의 기록 · 승인 게이트. 연결은 세 단계면 됩니다.',
     scenarios: [
       {
         id: 'issue-handoff',
@@ -144,9 +144,9 @@ export const products: Product[] = [
         id: 'ci-automation',
         title: 'CI 에서 거는 개인 자동화',
         situation: '배포가 끝나면 이슈를 옮기고 릴리스 노트를 남기는 일을 사람이 매번 한다.',
-        flow: ['~MCP 가 아니라 개인 API 토큰(chanho_pat_)으로 REST 호출~', '~ALM 이슈 상태 전이~', '~위키 릴리스 노트 생성~'],
+        flow: ['~MCP 가 아니라 개인 API 토큰(chanho_pat_)으로 REST 호출~', '~WorkTrack 이슈 상태 전이~', '~위키 릴리스 노트 생성~'],
         human: '토큰에 alm:write · wiki:write 처럼 필요한 스코프만 담아, 자동화가 건드릴 수 있는 범위를 미리 좁힌다.',
-        doc: { label: '실전 예제 — ALM', href: '/docs/spaces/3/pages/203' },
+        doc: { label: '실전 예제 — WorkTrack', href: '/docs/spaces/3/pages/203' },
       },
     ],
     setup: [
@@ -180,7 +180,7 @@ curl -X POST https://<호스트>/api/agent/tokens \\
   },
   {
     slug: 'wiki',
-    name: 'WIKI',
+    name: 'WorkPage',
     tagline: '팀 문서·위키 — Confluence 대안',
     summary:
       '스페이스 단위로 문서를 쓰고 관리하는 위키. 편집은 TipTap 리치 에디터지만 저장 포맷은 마크다운 문자열이라, 문서가 특정 에디터에 갇히지 않는다.',
@@ -203,7 +203,7 @@ curl -X POST https://<호스트>/api/agent/tokens \\
   },
   {
     slug: 'alm',
-    name: 'ALM',
+    name: 'WorkTrack',
     tagline: '이슈·스프린트 관리 — Jira 대안',
     summary:
       '널리 쓰이는 이슈 트래커(Jira 등)의 검증된 구조 위에 한국어 스마트 검색과 필터 URL 공유를 얹은 독자 이슈 트래커. 익숙한 구조는 따르되 다른 지점은 의도적으로 다르게 만들었다.',
@@ -226,10 +226,10 @@ curl -X POST https://<호스트>/api/agent/tokens \\
   },
   {
     slug: 'msa-platform-template',
-    name: 'MSA Platform Template',
+    name: 'WorkBase',
     tagline: 'Keycloak SSO · 게이트웨이 · 이벤트 기반 MSA 골격',
     summary:
-      'WIKI 와 ALM 이 올라가 있는 플랫폼 그 자체. 새 서비스를 시작할 때마다 인증·게이트웨이·관측을 처음부터 세팅하던 반복을 없애려고 만든 골격이고, 이 소개 사이트도 그 위에서 돌아간다.',
+      'WorkPage 와 WorkTrack 이 올라가 있는 플랫폼 그 자체. 새 서비스를 시작할 때마다 인증·게이트웨이·관측을 처음부터 세팅하던 반복을 없애려고 만든 골격이고, 이 소개 사이트도 그 위에서 돌아간다.',
     spec: [
       { label: '인증', value: 'Keycloak OIDC 리다이렉트(구글 포함) + auth-server 자체 RS256 JWT (BFF)' },
       { label: '로그아웃', value: '백채널(서버-서버 end_session)' },

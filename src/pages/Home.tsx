@@ -298,10 +298,10 @@ export default function Home() {
           </Typography>
           <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1.5, mt: 5 }}>
             <Button href="/wiki/" variant="contained" size="large" endIcon={<LaunchRoundedIcon />} sx={PILL}>
-              WIKI 열기
+              WorkPage 열기
             </Button>
             <Button href="/alm/" variant="contained" size="large" endIcon={<LaunchRoundedIcon />} sx={PILL}>
-              ALM 열기
+              WorkTrack 열기
             </Button>
             <Button href={GITHUB_URL} target="_blank" rel="noopener" variant="outlined" size="large" startIcon={<GitHubIcon />} sx={PILL}>
               GitHub

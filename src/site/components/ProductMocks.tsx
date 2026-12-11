@@ -95,7 +95,7 @@ function TreeRow({ depth, w, active }: { depth: number; w: number; active?: bool
   );
 }
 
-/** WIKI — 좌측 페이지 트리 + 우측 문서, 인라인 댓글 하나. */
+/** WorkPage — 좌측 페이지 트리 + 우측 문서, 인라인 댓글 하나. */
 export function WikiMock() {
   return (
     <Window title="/wiki/spaces/platform/pages/…" minHeight={300}>
@@ -170,7 +170,7 @@ function IssueCard({ keyText, w, priority }: { keyText: string; w: string; prior
   );
 }
 
-/** ALM — 칸반 보드 3열 + 상단 스프린트 바. */
+/** WorkTrack — 칸반 보드 3열 + 상단 스프린트 바. */
 export function AlmMock() {
   const columns: { name: string; cards: { k: string; w: string; p: 'error' | 'warning' | 'success' }[] }[] = [
     { name: 'TO DO', cards: [{ k: 'PLT-41', w: '80%', p: 'warning' }, { k: 'PLT-42', w: '60%', p: 'success' }, { k: 'PLT-45', w: '72%', p: 'success' }] },
@@ -223,8 +223,8 @@ function ToolRow({ tool, result, state }: { tool: string; result: string; state:
 }
 
 /**
- * AI Agent — 왼쪽에 페르소나 카드와 도구 호출 타임라인, 오른쪽에 그 결과로 남은 기록
- * (ALM 이슈 · 위키 보고서)과 승인 게이트. 도구 이름은 실제 MCP 도구 이름만 쓴다.
+ * WorkMate — 왼쪽에 페르소나 카드와 도구 호출 타임라인, 오른쪽에 그 결과로 남은 기록
+ * (WorkTrack 이슈 · WorkPage 보고서)과 승인 게이트. 도구 이름은 실제 MCP 도구 이름만 쓴다.
  */
 export function AgentMock() {
   return (
@@ -356,11 +356,11 @@ export function WorkspaceMock() {
           <Box sx={{ width: 16, height: 16, borderRadius: '4px', bgcolor: 'primary.main' }} />
           {line(56, true)}
         </Stack>
-        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pb: 0.5 }}>WIKI</Typography>
+        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pb: 0.5 }}>WorkPage</Typography>
         <TreeRow depth={0} w={70} active />
         <TreeRow depth={1} w={54} />
         <TreeRow depth={1} w={62} />
-        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pt: 1.5, pb: 0.5 }}>ALM</Typography>
+        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pt: 1.5, pb: 0.5 }}>WorkTrack</Typography>
         <TreeRow depth={0} w={64} />
         <TreeRow depth={1} w={48} />
         <TreeRow depth={1} w={58} />

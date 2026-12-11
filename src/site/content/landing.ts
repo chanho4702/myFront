@@ -12,14 +12,14 @@
  * 문구를 고치면 `scripts/seo/site.mjs` 의 사본도 같이 고쳐야 한다(드리프트 테스트가 잡는다).
  */
 export const definition =
-  'chanho 는 문서 위키(WIKI)와 이슈 트래커(ALM)를 하나의 로그인·게이트웨이 위에 올린 오픈소스 협업 플랫폼입니다. 문서 도구와 이슈 도구(예: Confluence·Jira)를 따로 쓰던 일을 한 플랫폼에서 합니다.';
+  'chanho 는 문서 위키 WorkPage 와 이슈 트래커 WorkTrack 을 하나의 로그인·게이트웨이 위에 올린 오픈소스 협업 플랫폼입니다. 문서 도구와 이슈 도구(예: Confluence·Jira)를 따로 쓰던 일을 한 플랫폼에서 합니다.';
 
 export const hero = {
   /**
    * 히어로 상단 배지. 헤드라인 위 한 줄로 새 축(AI)을 알리고 제품 상세로 보낸다 —
    * 정의문(`definition`)은 답변 엔진이 인용하는 문장이라 손대지 않고, 강조는 배지로 얹는다.
    */
-  badge: { label: 'NEW — AI 에이전트가 팀원으로 들어옵니다', to: '/products/ai-agent' },
+  badge: { label: 'NEW — AI 에이전트 WorkMate 가 팀원으로 들어옵니다', to: '/products/ai-agent' },
   /** 줄바꿈 위치를 카피가 정한다 — 화면 폭에 따라 임의로 끊기면 리듬이 깨진다. */
   headline: ['쓰고, 추적하고,', '협업하기를 한 곳에서.'],
   sub: definition,
@@ -106,9 +106,9 @@ export const openSource = {
   title: '전부 공개 저장소에 있습니다',
   sub: '프론트·백엔드·인프라 구성까지 GitHub 에 올려 두었습니다. 그대로 클론해 셀프호스팅할 수 있습니다.',
   repos: [
-    { name: 'WIKI', desc: '문서·위키 프론트', url: 'https://github.com/chanho4702/WIKI' },
-    { name: 'ALM', desc: '이슈·스프린트 프론트', url: 'https://github.com/chanho4702/ALM' },
-    { name: 'infra-settings', desc: '플랫폼 골격 · 컴포즈 · 배포', url: 'https://github.com/chanho4702/infra-settings' },
+    { name: 'WIKI', desc: 'WorkPage — 문서·위키 프론트', url: 'https://github.com/chanho4702/WIKI' },
+    { name: 'ALM', desc: 'WorkTrack — 이슈·스프린트 프론트', url: 'https://github.com/chanho4702/ALM' },
+    { name: 'infra-settings', desc: 'WorkBase — 플랫폼 골격 · 컴포즈 · 배포', url: 'https://github.com/chanho4702/infra-settings' },
     { name: 'design-system', desc: '@chanho 토큰 · React 컴포넌트', url: 'https://github.com/chanho4702/design-system' },
   ],
 };
@@ -119,12 +119,12 @@ export const faq = [
     a: definition,
   },
   {
-    q: 'WIKI 와 ALM 은 따로 써도 되나요?',
+    q: 'WorkPage 와 WorkTrack 은 따로 써도 되나요?',
     a: '두 앱은 각각 독립된 프론트와 백엔드로 나뉘어 있고, 같은 Keycloak 계정과 게이트웨이를 공유합니다. 한 계정으로 둘 다 쓰는 것이 기본이지만, 서비스 단위로 떼어 배포할 수 있게 경계를 잡아 두었습니다.',
   },
   {
-    q: 'AI 에이전트는 무엇을 할 수 있나요?',
-    a: 'Claude Code 나 Codex 같은 MCP 클라이언트를 게이트웨이의 /api/agent/mcp 에 붙이면, 에이전트가 도구 27종으로 ALM 이슈를 만들고 상태를 옮기고 위키에 작업 보고서를 씁니다. 에이전트는 조직 멤버(kind=AGENT) 페르소나로 등록되고 전용 토큰으로 인증하므로, 남는 기록의 작성자가 사람 계정과 섞이지 않습니다. 사람이 붙이지 않아도 플랫폼이 auto 라벨 이슈를 집어 무인 워커(run)로 실행하고, 리뷰·승인 게이트·예산 상한·킬 스위치가 그 흐름을 잡습니다. 실행 위치는 플랫폼 러너와 내 PC 러너 중에서 고르고, 플랫폼 관리 화면(/app/agents)과 ALM AI 사무실에서 실행·승인·비용·감사 이력을 감독합니다.',
+    q: 'AI 에이전트 WorkMate 는 무엇을 할 수 있나요?',
+    a: 'Claude Code 나 Codex 같은 MCP 클라이언트를 게이트웨이의 /api/agent/mcp 에 붙이면, 에이전트가 도구 27종으로 WorkTrack 이슈를 만들고 상태를 옮기고 위키에 작업 보고서를 씁니다. 에이전트는 조직 멤버(kind=AGENT) 페르소나로 등록되고 전용 토큰으로 인증하므로, 남는 기록의 작성자가 사람 계정과 섞이지 않습니다. 사람이 붙이지 않아도 플랫폼이 auto 라벨 이슈를 집어 무인 워커(run)로 실행하고, 리뷰·승인 게이트·예산 상한·킬 스위치가 그 흐름을 잡습니다. 실행 위치는 플랫폼 러너와 내 PC 러너 중에서 고르고, 플랫폼 관리 화면(/app/agents)과 WorkTrack AI 사무실에서 실행·승인·비용·감사 이력을 감독합니다.',
   },
   {
     q: '데이터는 어디에 저장되나요?',
@@ -138,5 +138,5 @@ export const faq = [
 
 export const finalCta = {
   title: '지금 바로 써 보세요',
-  sub: 'WIKI 를 열어 첫 문서를 만들고, ALM 에서 첫 이슈를 등록하세요. 로그인은 한 번이면 됩니다.',
+  sub: 'WorkPage 를 열어 첫 문서를 만들고, WorkTrack 에서 첫 이슈를 등록하세요. 로그인은 한 번이면 됩니다.',
 };

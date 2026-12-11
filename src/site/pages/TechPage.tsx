@@ -29,7 +29,7 @@ export default function TechPage() {
         </Typography>
       </Container>
 
-      <GridSection index="01" label="PLATFORM" title="플랫폼 구성" caption="WIKI · ALM · 이 사이트가 공유하는 골격.">
+      <GridSection index="01" label="PLATFORM" title="플랫폼 구성" caption="WorkPage · WorkTrack · 이 사이트가 공유하는 골격.">
         <SpecTable rows={platformSpec} />
       </GridSection>
 
@@ -37,7 +37,7 @@ export default function TechPage() {
         <SpecTable rows={designSystemSpec} />
       </GridSection>
 
-      {/* 노트 본문은 공개 문서 위키(/docs/)에 산다 — 이 사이트가 만든 WIKI 제품 위에 올린 것이 곧 데모다. */}
+      {/* 노트 본문은 공개 문서 위키(/docs/)에 산다 — 이 사이트가 만든 WorkPage 제품 위에 올린 것이 곧 데모다. */}
       <GridSection index="03" label="NOTES" title="엔지니어링 노트" caption="플랫폼을 만들며 남긴 기록. 인증·게이트웨이·통합배포·관측까지 시간순으로 이어진다.">
         <HairlineCard href={DOCS_URL}>
           <Stack direction="row" spacing={2} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>

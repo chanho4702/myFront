@@ -38,9 +38,9 @@ function ProductCard({ product }: { product: Product }) {
 
 export default function ProductsPage() {
   useSeo({
-    title: '제품 — WIKI · ALM · AI Agent · MSA 플랫폼 | chanho',
+    title: '제품 — WorkPage · WorkTrack · WorkMate · WorkBase | chanho',
     description:
-      '문서 위키(WIKI), 이슈·스프린트 트래커(ALM), MCP 로 둘을 다루는 AI 에이전트, 그리고 셋이 올라가는 MSA 플랫폼 템플릿. 도커로 셀프호스팅합니다.',
+      '문서 위키 WorkPage, 이슈·스프린트 트래커 WorkTrack, MCP 로 둘을 다루는 AI 에이전트 WorkMate, 그리고 셋이 올라가는 플랫폼 WorkBase. 도커로 셀프호스팅합니다.',
     canonicalPath: '/products',
   });
   return (

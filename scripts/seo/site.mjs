@@ -12,7 +12,7 @@ export const TRADEMARK_NOTICE = 'Atlassian, Confluence, Jira 는 Atlassian Pty L
 
 /** src/site/content/landing.ts 의 `definition` 과 같은 문자열. */
 export const DEFINITION =
-  'chanho 는 문서 위키(WIKI)와 이슈 트래커(ALM)를 하나의 로그인·게이트웨이 위에 올린 오픈소스 협업 플랫폼입니다. 문서 도구와 이슈 도구(예: Confluence·Jira)를 따로 쓰던 일을 한 플랫폼에서 합니다.';
+  'chanho 는 문서 위키 WorkPage 와 이슈 트래커 WorkTrack 을 하나의 로그인·게이트웨이 위에 올린 오픈소스 협업 플랫폼입니다. 문서 도구와 이슈 도구(예: Confluence·Jira)를 따로 쓰던 일을 한 플랫폼에서 합니다.';
 
 /** 프리렌더 대상이자 사이트맵에 싣는 공개 라우트. src/main.tsx 의 공개 라우트와 같아야 한다. */
 export const PUBLIC_ROUTES = [
@@ -32,12 +32,12 @@ export const PUBLIC_ROUTES = [
  * `repoUrl` 은 공개 저장소가 있는 제품에만 적는다 — agent-service 는 비공개라 비운다.
  */
 export const PRODUCTS = [
-  { slug: 'ai-agent', name: 'AI Agent', tagline: 'MCP 로 위키·ALM 을 직접 다루는 AI 팀원' },
-  { slug: 'wiki', name: 'WIKI', tagline: '팀 문서·위키 — Confluence 대안', repoUrl: 'https://github.com/chanho4702/WIKI' },
-  { slug: 'alm', name: 'ALM', tagline: '이슈·스프린트 관리 — Jira 대안', repoUrl: 'https://github.com/chanho4702/ALM' },
+  { slug: 'ai-agent', name: 'WorkMate', tagline: 'MCP 로 WorkPage·WorkTrack 을 직접 다루는 AI 팀원' },
+  { slug: 'wiki', name: 'WorkPage', tagline: '팀 문서·위키 — Confluence 대안', repoUrl: 'https://github.com/chanho4702/WIKI' },
+  { slug: 'alm', name: 'WorkTrack', tagline: '이슈·스프린트 관리 — Jira 대안', repoUrl: 'https://github.com/chanho4702/ALM' },
   {
     slug: 'msa-platform-template',
-    name: 'MSA Platform Template',
+    name: 'WorkBase',
     tagline: 'Keycloak SSO · 게이트웨이 · 이벤트 기반 MSA 골격',
     repoUrl: 'https://github.com/chanho4702/infra-settings',
   },
@@ -52,7 +52,7 @@ export const AI_AGENT = {
   slug: 'ai-agent',
   endpoint: '/api/agent/mcp',
   summary:
-    'MCP(streamable-HTTP) 서버로 AI 코딩 에이전트를 붙인다. 도구 27종으로 ALM 이슈를 만들고 전이하고 위키에 작업 보고서를 쓰며, 모든 기록은 조직 멤버(kind=AGENT) 페르소나 명의로 남는다.',
+    'MCP(streamable-HTTP) 서버로 AI 코딩 에이전트를 붙인다. 도구 27종으로 WorkTrack 이슈를 만들고 전이하고 위키에 작업 보고서를 쓰며, 모든 기록은 조직 멤버(kind=AGENT) 페르소나 명의로 남는다.',
   guide: { title: 'API 가이드', path: '/docs/spaces/3/pages/135' },
   /**
    * agent-service `src/main/java/com/platform/agentservice/tools/` 에 실제로 등록된 도구 27종.
@@ -109,9 +109,9 @@ export const DOCS = {
 };
 
 export const REPOS = [
-  { name: 'WIKI', url: 'https://github.com/chanho4702/WIKI', desc: '문서·위키 프론트' },
-  { name: 'ALM', url: 'https://github.com/chanho4702/ALM', desc: '이슈·스프린트 프론트' },
-  { name: 'infra-settings', url: 'https://github.com/chanho4702/infra-settings', desc: '플랫폼 골격 · 컴포즈 · 배포' },
+  { name: 'WIKI', url: 'https://github.com/chanho4702/WIKI', desc: 'WorkPage — 문서·위키 프론트' },
+  { name: 'ALM', url: 'https://github.com/chanho4702/ALM', desc: 'WorkTrack — 이슈·스프린트 프론트' },
+  { name: 'infra-settings', url: 'https://github.com/chanho4702/infra-settings', desc: 'WorkBase — 플랫폼 골격 · 컴포즈 · 배포' },
   { name: 'design-system', url: 'https://github.com/chanho4702/design-system', desc: '@chanho 토큰 · React 컴포넌트' },
 ];
 
