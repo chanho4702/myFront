@@ -40,9 +40,11 @@ const labelColor = (light: string, dark: string, theme: Theme): CSSObject => ({
 
 export const platformComponents: Components<Theme> = {
   /*
-    아웃라인 카드 바탕. 원본은 라이트에서 순백(hsl 0 0% 100%)인데, Work 팔레트는 순백 대신 흰색 #F6F5F1 을
-    가장 밝은 바탕으로 쓴다 — 페이지와 같은 바탕에 선(#D6D3CA)으로만 나눈다. 두 번째 밝은 바탕(#ECEAE3)을
-    쓰지 않는 이유: 카드 안 짙은 연보라 글자(#4F63D8)가 그 위에서 4.25:1 로 AA 에 못 미친다. 다크는 원본 그대로.
+    아웃라인 카드 바탕. 원본은 라이트에서 순백(hsl 0 0% 100%)인데, Work 팔레트는 순백 대신 흰색 #F8F9FB 을
+    가장 밝은 바탕으로 쓴다 — 페이지와 같은 바탕에 선(#D3D8E1)으로만 나눈다. 다크는 원본 그대로.
+    두 번째 밝은 바탕 #F0F2F6(12-12 승인값) 위에서는 짙은 연보라 글자(#4F63D8)가 4.56:1 로 AA 를 넘어
+    이제 카드 바탕으로 쓸 수 있다(옛 #ECEAE3 은 4.25:1 이라 못 썼다). 다만 경고 글자(#A0600F 4.49:1)·
+    성공 초록(#17824F 4.31:1)은 그 위에서 여전히 AA 미달이라, 상태 글자를 담는 카드는 #F8F9FB 를 지킨다.
   */
   MuiCard: {
     ...baseCard,
@@ -64,7 +66,7 @@ export const platformComponents: Components<Theme> = {
   /*
     포커스 링. 원본은 `theme.palette.primary.main`(CSS 변수가 아닌 라이트 값)에 50% 투명도를 씌워
     다크(남색 바탕)에서 링이 거의 안 보인다(WCAG 2.4.7·포커스 인디케이터 3:1). 현재 스킴의 primary 를
-    불투명으로 쓴다 — 라이트 #4F63D8(4.69:1), 다크 #8FAEFF(8.16:1). 원본 root 의 나머지 두 규칙은 그대로 옮긴다.
+    불투명으로 쓴다 — 라이트 #4F63D8(#F8F9FB 위 4.85:1), 다크 #8FAEFF(8.16:1). 원본 root 의 나머지 두 규칙은 그대로 옮긴다.
   */
   MuiButtonBase: {
     ...inputsCustomizations.MuiButtonBase,

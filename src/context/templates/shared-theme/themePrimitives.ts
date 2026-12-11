@@ -46,15 +46,17 @@ export const brand = {
   900: '#1C2350',
 };
 
-// 웜 그레이 — 흰색 #F6F5F1(50)·두 번째 밝은 바탕 #ECEAE3(100)·선 #D6D3CA(200)·본문 #4A5363(600)·남색 #121826(900)
-// 에서 파생. 순백(#fff) 대신 50 이 가장 밝은 바탕이다.
+// 남색 계열 회색(2026-12-12 승인 — 누런 웜 그레이 대체). 밝은 쪽은 브랜드 paper 스케일 그대로:
+// 흰색 #F8F9FB(50)·두 번째 밝은 바탕 #F0F2F6(100)·선 #D3D8E1(200)·#B7BECB(300)·#636B7B(500).
+// 400 #9A9FA9 는 다크 보조 글자(#121826 위 6.68:1)라 유지, 600~900 은 잉크(본문 #4A5363·남색 #121826).
+// 순백(#fff) 대신 50 이 가장 밝은 바탕이다.
 export const gray = {
-  50: '#F6F5F1',
-  100: '#ECEAE3',
-  200: '#D6D3CA',
-  300: '#BDBAB0',
+  50: '#F8F9FB',
+  100: '#F0F2F6',
+  200: '#D3D8E1',
+  300: '#B7BECB',
   400: '#9A9FA9',
-  500: '#646B79',
+  500: '#636B7B',
   600: '#4A5363',
   700: '#343C4C',
   800: '#222A3A',
@@ -122,7 +124,7 @@ export const getDesignTokens = (mode: PaletteMode) => {
       mode,
       primary: {
         light: brand[300],
-        main: brand[500], // 라이트: 짙은 연보라 #4F63D8 (#F6F5F1 위 4.69:1)
+        main: brand[500], // 라이트: 짙은 연보라 #4F63D8 (#F8F9FB 위 4.85:1)
         dark: brand[700],
         contrastText: gray[50],
         ...(mode === 'dark' && {
@@ -256,14 +258,14 @@ export const getDesignTokens = (mode: PaletteMode) => {
   };
 };
 
-// 남색 #121826 · 연보라 #8FAEFF(다크 강조)/#4F63D8(라이트 글자·링크) · 노랑 #F2A24C(포인트) · 흰색 #F6F5F1 (2026-12-11 확정).
+// 남색 #121826 · 연보라 #8FAEFF(다크 강조)/#4F63D8(라이트 글자·링크) · 노랑 #F2A24C(포인트) · 흰색 #F8F9FB (2026-12-11 확정, 바탕 회색은 12-12 남색 계열로 승인).
 // 성공·오류(초록·빨강)는 앱의 폼 검증·상태 표시처럼 상태를 꼭 나타내야 하는 곳의 기능색으로만 남긴다 — 공개 사이트 장식에는 쓰지 않는다.
 export const colorSchemes = {
   light: {
     palette: {
       primary: {
         light: brand[300],
-        main: brand[500], // 짙은 연보라 #4F63D8 — #F6F5F1 위 4.69:1
+        main: brand[500], // 짙은 연보라 #4F63D8 — #F8F9FB 위 4.85:1, #F0F2F6 위 4.56:1
         dark: brand[700],
         contrastText: gray[50],
       },
@@ -292,14 +294,14 @@ export const colorSchemes = {
       grey: {
         ...gray,
       },
-      divider: gray[200], // 선 #D6D3CA
+      divider: gray[200], // 선 #D3D8E1
       background: {
-        default: gray[50], // 흰색 #F6F5F1 (순백 대신)
+        default: gray[50], // 흰색 #F8F9FB (순백 대신)
         paper: gray[50],
       },
       text: {
         primary: gray[900], // 남색 #121826
-        secondary: gray[600], // 본문 회색 #4A5363 — #F6F5F1 위 7.11:1
+        secondary: gray[600], // 본문 회색 #4A5363 — #F8F9FB 위 7.36:1
         warning: orange[500],
       },
       action: {
