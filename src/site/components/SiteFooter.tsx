@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import Link from '@mui/material/Link';
 import { MONO } from '../ui';
-import { BRAND, BRAND_TAGLINE, GITHUB_URL, CONTACT_EMAIL, TRADEMARK_NOTICE, products, openSource } from '../content';
+import { BRAND, BRAND_TAGLINE, GITHUB_URL, CONTACT_EMAIL, TRADEMARK_NOTICE, getProduct, lineup, openSource } from '../content';
 import BrandLogo from './BrandLogo';
 
 interface FooterLink {
@@ -16,7 +16,8 @@ interface FooterLink {
 }
 
 const productLinks: FooterLink[] = [
-  ...products.map((p) => ({ label: p.name, to: `/products/${p.slug}` })),
+  // 홈 제품 카드와 같은 순서(WorkPage → WorkTrack → WorkMate → WorkBase).
+  ...lineup.order.flatMap((slug) => getProduct(slug) ?? []).map((p) => ({ label: p.name, to: `/products/${p.slug}` })),
   { label: '제품 전체', to: '/products' },
 ];
 
@@ -74,7 +75,7 @@ export default function SiteFooter() {
       <Container maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
         <Grid container spacing={{ xs: 4, md: 6 }}>
           <Grid size={{ xs: 12, md: 4 }}>
-            <BrandLogo size={30} />
+            <BrandLogo height={30} />
             <Typography variant="body2" sx={{ color: 'text.secondary', mt: 2, maxWidth: 280, lineHeight: 1.7 }}>
               {BRAND_TAGLINE}. 문서 위키와 이슈 트래커를 하나의 로그인 위에 올린 오픈소스 협업 플랫폼.
             </Typography>

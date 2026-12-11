@@ -15,7 +15,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import Link from '@mui/material/Link';
 import ColorModeMenu from './ColorModeMenu';
 import BrandLogo from '../../site/components/BrandLogo';
-import { BRAND } from '../../site/content';
+import { MARK_NAME } from '../../site/content';
 import AppMenuContent from './AppMenuContent';
 import { useAuth } from '../../auth';
 
@@ -56,7 +56,7 @@ export default function AppNavbar({ onLogout }: { onLogout: () => void }) {
       <Toolbar variant="regular">
         <Stack direction="row" sx={{ alignItems: 'center', flexGrow: 1, width: '100%', gap: 1 }}>
           {/* 데스크톱 사이드 메뉴·공개 사이트와 같은 로고(원본 템플릿 아이콘 + "chanho.dev" 대신). */}
-          <Link component={RouterLink} to="/" aria-label={`${BRAND} 홈으로`} sx={{ display: 'flex', mr: 'auto', '&::before': { display: 'none' } }}>
+          <Link component={RouterLink} to="/" aria-label={`${MARK_NAME} 홈으로`} sx={{ display: 'flex', mr: 'auto', '&::before': { display: 'none' } }}>
             <BrandLogo />
           </Link>
           <ColorModeMenu size="medium" />

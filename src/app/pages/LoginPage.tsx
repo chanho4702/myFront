@@ -10,7 +10,7 @@ import Link from '@mui/material/Link';
 import PlatformTheme from '../theme/PlatformTheme';
 import ColorModeMenu from '../components/ColorModeMenu';
 import BrandLogo from '../../site/components/BrandLogo';
-import { BRAND } from '../../site/content';
+import { MARK_NAME } from '../../site/content';
 import { GoogleIcon } from '../../context/templates/sign-in/components/CustomIcons';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { loginUrl, googleLoginUrl, rememberReturnTo } from '../../auth';
@@ -30,10 +30,10 @@ const Card = styled(MuiCard)(({ theme }) => ({
     maxWidth: '450px',
   },
   boxShadow:
-    'hsla(220, 30%, 5%, 0.05) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.05) 0px 15px 35px -5px',
+    'hsla(222, 36%, 11%, 0.05) 0px 5px 15px 0px, hsla(222, 36%, 11%, 0.05) 0px 15px 35px -5px',
   ...theme.applyStyles('dark', {
     boxShadow:
-      'hsla(220, 30%, 5%, 0.5) 0px 5px 15px 0px, hsla(220, 25%, 10%, 0.08) 0px 15px 35px -5px',
+      'hsla(222, 36%, 5%, 0.5) 0px 5px 15px 0px, hsla(222, 36%, 8%, 0.08) 0px 15px 35px -5px',
   }),
 }));
 
@@ -50,13 +50,9 @@ const LoginContainer = styled(Stack)(({ theme }) => ({
     position: 'absolute',
     zIndex: -1,
     inset: 0,
-    backgroundImage:
-      'radial-gradient(ellipse at 50% 50%, hsl(210, 100%, 97%), hsl(0, 0%, 100%))',
+    // 팔레트 채널 변수로 — 라이트는 흰색 바탕에 옅은 연보라, 다크는 남색 바탕에 옅은 연보라.
+    backgroundImage: `radial-gradient(ellipse at 50% 50%, rgba(${theme.vars!.palette.primary.mainChannel} / 0.08), ${theme.vars!.palette.background.default})`,
     backgroundRepeat: 'no-repeat',
-    ...theme.applyStyles('dark', {
-      backgroundImage:
-        'radial-gradient(at 50% 50%, hsla(210, 100%, 16%, 0.5), hsl(220, 30%, 5%))',
-    }),
   },
 }));
 
@@ -72,7 +68,7 @@ export default function LoginPage(props: { disableCustomTheme?: boolean }) {
       <LoginContainer direction="column" sx={{ justifyContent: 'space-between' }}>
         <Card variant="outlined">
           {/* 원본 템플릿의 Sitemark 로고 대신 이 제품의 로고 — 누르면 소개 홈으로 돌아간다(로그인 화면의 유일한 탈출구). */}
-          <Link component={RouterLink} to="/" aria-label={`${BRAND} 홈으로`} sx={{ display: 'flex', '&::before': { display: 'none' } }}>
+          <Link component={RouterLink} to="/" aria-label={`${MARK_NAME} 홈으로`} sx={{ display: 'flex', '&::before': { display: 'none' } }}>
             <BrandLogo />
           </Link>
           <Typography

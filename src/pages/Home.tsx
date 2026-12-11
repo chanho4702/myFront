@@ -17,10 +17,11 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import SitePage from '../site/components/SitePage';
+import ProductCard from '../site/components/ProductCard';
 import AutoAwesomeRoundedIcon from '@mui/icons-material/AutoAwesomeRounded';
-import { WorkspaceMock, WikiMock, AlmMock, AgentMock, PlatformMock } from '../site/components/ProductMocks';
+import { WikiMock, AlmMock, AgentMock, PlatformMock } from '../site/components/ProductMocks';
 import { HairlineCard, MONO } from '../site/ui';
-import { hero, pain, features, composition, openSource, faq, finalCta, definition, GITHUB_URL, START_URL, getProduct, type Feature } from '../site/content';
+import { hero, lineup, features, composition, openSource, faq, finalCta, definition, GITHUB_URL, START_URL, getProduct, type Feature } from '../site/content';
 import { useSeo, softwareApplicationJsonLd, faqPageJsonLd } from '../site/seo';
 
 const PILL = { borderRadius: 999, px: 3 } as const;
@@ -28,10 +29,17 @@ const PILL = { borderRadius: 999, px: 3 } as const;
 /** CSS 변수 모드라 팔레트 값에 alpha() 를 씌우면 스킴을 안 따라간다 — 채널 변수로 만든다. */
 const brand = (a: number) => (t: Theme) => `rgba(${t.vars!.palette.primary.mainChannel} / ${a})`; // AppTheme 은 항상 cssVariables 모드
 
-/** 섹션 공통 헤더 — 가운데 정렬, 큰 제목 + 한 줄 부제. affine.pro 의 섹션 리듬. */
+/**
+ * 섹션 리듬. 홈의 모든 섹션이 같은 위아래 여백·같은 구분선을 쓴다 — 섹션마다 py 를 손으로 적으면
+ * 8/14·10/16·8/12 처럼 조금씩 어긋나 스크롤 리듬이 깨진다(정리 전 실제로 그랬다).
+ */
+const SECTION_PY = { xs: 8, md: 12 } as const;
+const sectionSx = { borderTop: '1px solid', borderColor: 'divider' } as const;
+
+/** 섹션 공통 헤더 — 가운데 정렬, 큰 제목 + 한 줄 부제. */
 function SectionHead({ eyebrow, title, sub, align = 'center' }: { eyebrow?: string; title: string; sub?: string; align?: 'center' | 'left' }) {
   return (
-    <Box sx={{ textAlign: align, mx: align === 'center' ? 'auto' : 0, maxWidth: 760, mb: { xs: 5, md: 7 } }}>
+    <Box sx={{ textAlign: align, mx: align === 'center' ? 'auto' : 0, maxWidth: 760, mb: { xs: 5, md: 6 } }}>
       {eyebrow && (
         <Typography sx={{ fontFamily: MONO, fontSize: '0.75rem', letterSpacing: '0.16em', color: 'primary.main', fontWeight: 700, mb: 1.5 }}>
           {eyebrow}
@@ -61,7 +69,7 @@ function FeatureBlock({ feature, flip }: { feature: Feature; flip: boolean }) {
   const Mock = mocks[feature.slug];
   const product = getProduct(feature.slug);
   return (
-    <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: 'center', py: { xs: 6, md: 10 } }}>
+    <Grid container spacing={{ xs: 4, md: 8 }} sx={{ alignItems: 'center', py: { xs: 5, md: 7 } }}>
       <Grid size={{ xs: 12, md: 5 }} sx={{ order: { md: flip ? 2 : 1 }, minWidth: 0 }}>
         <Typography sx={{ fontFamily: MONO, fontSize: '0.75rem', letterSpacing: '0.16em', color: 'primary.main', fontWeight: 700, mb: 1.5 }}>
           {feature.eyebrow} · {product?.name}
@@ -126,21 +134,19 @@ export default function Home() {
     // 홈은 "제품이 무엇인가"와 "자주 묻는 질문" 둘 다를 답한다 — 답변 엔진이 두 스키마를 각각 쓴다.
     jsonLd: [softwareApplicationJsonLd(), faqPageJsonLd(faq)],
   });
+  const featureOrder = (f: Feature) => lineup.order.indexOf(f.slug);
+  const orderedFeatures = [...features].sort((a, b) => featureOrder(a) - featureOrder(b));
   return (
     <SitePage>
-      {/* Hero — 중앙 정렬, 큰 헤드라인, 단일 주 CTA */}
-      <Box
-        component="section"
-        sx={{
-          background: (t) => `radial-gradient(ellipse 70% 50% at 50% -10%, ${brand(0.14)(t)}, transparent)`,
-        }}
-      >
-        <Container maxWidth="lg" sx={{ pt: { xs: 9, md: 14 }, pb: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          {/* AI 배지 — 헤드라인 위 한 줄. 칩 자체가 제품 상세로 가는 링크다(장식이 아니라 진입점). */}
+      {/* 히어로 — 배지(노랑 포인트) · 헤드라인 · 정의문 · CTA 두 개. 장식 그라데이션·대형 목업은 걷어냈다(아래 기능 블록에 제품별 화면이 있다). */}
+      <Box component="section">
+        <Container maxWidth="lg" sx={{ pt: { xs: 8, md: 12 }, pb: SECTION_PY, textAlign: 'center' }}>
+          {/* AI 배지 — 칩 자체가 제품 상세로 가는 링크다(장식이 아니라 진입점). 노랑 위 글자는 남색(8.48:1). */}
           <Chip
             component={RouterLink}
             to={hero.badge.to}
             clickable
+            color="secondary"
             icon={<AutoAwesomeRoundedIcon sx={{ fontSize: 16 }} />}
             label={hero.badge.label}
             sx={{
@@ -149,29 +155,22 @@ export default function Home() {
               height: 32,
               fontWeight: 600,
               fontSize: '0.8rem',
-              color: 'primary.main',
-              bgcolor: brand(0.1),
-              border: '1px solid',
-              borderColor: brand(0.3),
-              '& .MuiChip-icon': { color: 'primary.main' },
-              '&:hover': { bgcolor: brand(0.16) },
+              bgcolor: 'secondary.main',
+              border: 'none',
+              '& .MuiChip-label, & .MuiChip-icon': { color: 'secondary.contrastText' },
+              '&:hover': { bgcolor: 'secondary.light' },
             }}
           />
           <Typography
             component="h1"
-            sx={{ fontWeight: 800, letterSpacing: '-0.045em', lineHeight: 1.06, fontSize: 'clamp(2.2rem, 7.6vw, 5.4rem)', mx: 'auto', maxWidth: 980, wordBreak: 'keep-all' }}
+            sx={{ fontWeight: 800, letterSpacing: '-0.045em', lineHeight: 1.08, fontSize: 'clamp(2.2rem, 7vw, 4.8rem)', mx: 'auto', maxWidth: 920, wordBreak: 'keep-all' }}
           >
             {hero.headline[0]}
             <Box component="br" sx={{ display: { xs: 'none', sm: 'inline' } }} />
             {hero.headline[1]}
           </Typography>
-          <Typography
-            sx={{ mt: 3.5, mx: 'auto', maxWidth: 640, color: 'text.secondary', fontSize: 'clamp(1.05rem, 2vw, 1.25rem)', lineHeight: 1.65, whiteSpace: 'pre-line' }}
-          >
+          <Typography sx={{ mt: 3, mx: 'auto', maxWidth: 640, color: 'text.secondary', fontSize: 'clamp(1.05rem, 2vw, 1.2rem)', lineHeight: 1.7, wordBreak: 'keep-all' }}>
             {hero.sub}
-          </Typography>
-          <Typography sx={{ mt: 2, mx: 'auto', maxWidth: 620, color: 'text.secondary', fontSize: '0.98rem', lineHeight: 1.7, wordBreak: 'keep-all' }}>
-            {hero.aiNote}
           </Typography>
           <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1.5, mt: 5 }}>
             <Button href={START_URL} variant="contained" size="large" endIcon={<ArrowForwardRoundedIcon />} sx={{ ...PILL, px: 4 }}>
@@ -182,19 +181,47 @@ export default function Home() {
             </Button>
           </Stack>
         </Container>
+      </Box>
 
-        <Container maxWidth="lg" sx={{ pb: { xs: 6, md: 10 } }}>
-          <WorkspaceMock />
+      {/* 제품 4개 — 워드마크 카드. /products 인덱스와 같은 카드 컴포넌트. */}
+      <Box component="section" sx={sectionSx}>
+        <Container maxWidth="lg" sx={{ py: SECTION_PY }}>
+          <SectionHead eyebrow="PRODUCTS" title={lineup.title} sub={lineup.sub} />
+          <Grid container spacing={{ xs: 2, md: 2.5 }}>
+            {lineup.order.flatMap((slug) => getProduct(slug) ?? []).map((p) => (
+              <Grid key={p.slug} size={{ xs: 12, sm: 6, md: 3 }}>
+                <ProductCard product={p} />
+              </Grid>
+            ))}
+          </Grid>
         </Container>
+      </Box>
 
-        {/* 구성 스트립 — 숫자는 전부 products.ts 스펙과 같은 사실 */}
-        <Container maxWidth="lg" sx={{ pb: { xs: 8, md: 12 } }}>
+      {/* 핵심 기능 — 쓰기 / 추적 / 맡기기 / 실행. 제품 카드와 같은 순서. */}
+      <Box component="section" sx={sectionSx}>
+        <Container maxWidth="lg" sx={{ pt: SECTION_PY, pb: { xs: 3, md: 5 } }}>
+          <SectionHead
+            eyebrow="ONE PLATFORM"
+            title="맡기고, 쓰고, 추적하고, 실행하기 — 하나의 플랫폼에서"
+            sub="문서 위키와 이슈 트래커가 같은 로그인, 같은 게이트웨이 위에서 돌아갑니다. AI 에이전트도 같은 자리에 멤버로 앉습니다. 어디서 시작하든 나머지가 이미 연결돼 있습니다."
+          />
+          {orderedFeatures.map((f, i) => (
+            <FeatureBlock key={f.slug} feature={f} flip={i % 2 === 1} />
+          ))}
+        </Container>
+      </Box>
+
+      {/* 오픈소스 · 셀프호스팅 — 무엇을 띄우게 되나(구성 스트립) + 공개 저장소. 숫자는 전부 products.ts 스펙과 같은 사실. */}
+      <Box component="section" sx={sectionSx}>
+        <Container maxWidth="lg" sx={{ py: SECTION_PY }}>
+          <SectionHead eyebrow="OPEN SOURCE · SELF-HOSTED" title={openSource.title} sub={openSource.sub} />
           <Stack
+            component="ul"
             direction="row"
-            sx={{ flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 3, md: 6 }, borderTop: '1px solid', borderBottom: '1px solid', borderColor: 'divider', py: 3 }}
+            sx={{ listStyle: 'none', m: 0, mb: { xs: 4, md: 5 }, p: 0, flexWrap: 'wrap', justifyContent: 'center', gap: { xs: 2.5, md: 5 } }}
           >
             {composition.map((c) => (
-              <Stack key={c.label} direction="row" spacing={1.25} sx={{ alignItems: 'baseline' }}>
+              <Stack key={c.label} component="li" direction="row" spacing={1} sx={{ alignItems: 'baseline' }}>
                 <Typography sx={{ fontFamily: MONO, fontWeight: 700, fontSize: '1.4rem', color: 'primary.main', lineHeight: 1 }}>{c.value}</Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                   {c.label}
@@ -202,39 +229,6 @@ export default function Home() {
               </Stack>
             ))}
           </Stack>
-        </Container>
-      </Box>
-
-      {/* 문제 제기 */}
-      <Box component="section" sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 14 } }}>
-          <SectionHead title={pain.title} sub={pain.sub} />
-          <Stack direction="row" sx={{ flexWrap: 'wrap', justifyContent: 'center', gap: 1.25 }}>
-            {pain.chips.map((c) => (
-              <Chip key={c} label={c} sx={{ borderRadius: 999, px: 1, height: 36, fontSize: '0.95rem', fontWeight: 500 }} />
-            ))}
-          </Stack>
-        </Container>
-      </Box>
-
-      {/* 3대 기능 블록 — 쓰기 / 추적 / 실행 */}
-      <Box component="section" sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
-        <Container maxWidth="lg" sx={{ pt: { xs: 8, md: 14 }, pb: { xs: 4, md: 6 } }}>
-          <SectionHead
-            eyebrow="ONE PLATFORM"
-            title="맡기고, 쓰고, 추적하고, 실행하기 — 하나의 플랫폼에서"
-            sub="문서 위키와 이슈 트래커가 같은 로그인, 같은 게이트웨이 위에서 돌아갑니다. AI 에이전트도 같은 자리에 멤버로 앉습니다. 어디서 시작하든 나머지가 이미 연결돼 있습니다."
-          />
-          {features.map((f, i) => (
-            <FeatureBlock key={f.slug} feature={f} flip={i % 2 === 1} />
-          ))}
-        </Container>
-      </Box>
-
-      {/* 오픈소스 */}
-      <Box component="section" sx={{ borderTop: '1px solid', borderColor: 'divider', bgcolor: brand(0.04) }}>
-        <Container maxWidth="lg" sx={{ py: { xs: 8, md: 14 } }}>
-          <SectionHead eyebrow="OPEN SOURCE" title={openSource.title} sub={openSource.sub} />
           <Grid container spacing={{ xs: 2, md: 2.5 }}>
             {openSource.repos.map((r) => (
               <Grid key={r.name} size={{ xs: 12, sm: 6, md: 3 }}>
@@ -254,8 +248,8 @@ export default function Home() {
       </Box>
 
       {/* FAQ */}
-      <Box component="section" sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
-        <Container maxWidth="md" sx={{ py: { xs: 8, md: 14 } }}>
+      <Box component="section" sx={sectionSx}>
+        <Container maxWidth="md" sx={{ py: SECTION_PY }}>
           <SectionHead eyebrow="FAQ" title="자주 묻는 질문" />
           <Box sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
             {faq.map((item) => (
@@ -280,20 +274,16 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* 마지막 CTA */}
-      <Box
-        component="section"
-        sx={{
-          borderTop: '1px solid',
-          borderColor: 'divider',
-          background: (t) => `radial-gradient(ellipse 60% 70% at 50% 110%, ${brand(0.16)(t)}, transparent)`,
-        }}
-      >
-        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 16 }, textAlign: 'center' }}>
-          <Typography component="h2" sx={{ fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.08, fontSize: 'clamp(2rem, 5.5vw, 3.6rem)', wordBreak: 'keep-all' }}>
+      {/*
+        마지막 CTA — 남색 띠. `data-mui-color-scheme="dark"` 를 단 구역은 그 안의 CSS 변수·applyStyles('dark') 가
+        다크 값으로 풀린다 — 남색 바탕 + 연보라 주 버튼이 테마 그대로 나온다(색을 따로 박지 않는다).
+      */}
+      <Box component="section" data-mui-color-scheme="dark" sx={{ bgcolor: 'background.default', color: 'text.primary' }}>
+        <Container maxWidth="lg" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>
+          <Typography component="h2" sx={{ fontWeight: 800, letterSpacing: '-0.035em', lineHeight: 1.1, fontSize: 'clamp(2rem, 5vw, 3.2rem)', wordBreak: 'keep-all' }}>
             {finalCta.title}
           </Typography>
-          <Typography sx={{ mt: 2.5, mx: 'auto', maxWidth: 560, color: 'text.secondary', fontSize: '1.1rem', lineHeight: 1.7 }}>
+          <Typography sx={{ mt: 2.5, mx: 'auto', maxWidth: 560, color: 'text.secondary', fontSize: '1.1rem', lineHeight: 1.7, wordBreak: 'keep-all' }}>
             {finalCta.sub}
           </Typography>
           <Stack direction="row" spacing={1.5} sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1.5, mt: 5 }}>

@@ -1,40 +1,12 @@
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import SitePage from '../components/SitePage';
-import { GridSection, HairlineCard, ComparisonTable, MONO } from '../ui';
-import { products, comparison, TRADEMARK_NOTICE, type Product } from '../content';
+import ProductCard from '../components/ProductCard';
+import { GridSection, ComparisonTable } from '../ui';
+import { getProduct, comparison, lineup, TRADEMARK_NOTICE } from '../content';
 import { useSeo } from '../seo';
-
-function ProductCard({ product }: { product: Product }) {
-  return (
-    <HairlineCard to={`/products/${product.slug}`}>
-      <Stack sx={{ height: '100%' }}>
-        <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
-          <Typography variant="h6" component="h3" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
-            {product.name}
-          </Typography>
-          {/* `liveUrl` 이 있으면 지금 바로 열어볼 수 있다는 뜻이다 — 인덱스에서 바로 보이게 한다. */}
-          {product.liveUrl && <Chip label="라이브" size="small" color="primary" variant="outlined" sx={{ borderRadius: '4px' }} />}
-        </Stack>
-        <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7, flexGrow: 1 }}>
-          {product.tagline}
-        </Typography>
-        <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mt: 2, color: 'text.secondary' }}>
-          {/* 저장소가 비공개인 제품에 'OPEN SOURCE' 를 찍지 않는다 — kicker 가 그 자리를 대신한다. */}
-          <Typography variant="caption" sx={{ fontFamily: MONO, letterSpacing: '0.08em' }}>
-            {product.kicker ?? 'OPEN SOURCE'}
-          </Typography>
-          <ArrowForwardRoundedIcon sx={{ fontSize: 14 }} />
-        </Stack>
-      </Stack>
-    </HairlineCard>
-  );
-}
 
 export default function ProductsPage() {
   useSeo({
@@ -50,13 +22,13 @@ export default function ProductsPage() {
           제품
         </Typography>
         <Typography sx={{ mt: 2.5, color: 'text.secondary', maxWidth: 620, fontSize: '1.1rem', lineHeight: 1.7 }}>
-          문서, 이슈, 그 둘을 다루는 AI 에이전트, 그리고 셋이 올라가는 플랫폼. 한 계정으로 이어집니다.
+          {lineup.sub}
         </Typography>
       </Container>
 
-      <GridSection index="01" label="PRODUCTS" title="네 가지 제품">
+      <GridSection index="01" label="PRODUCTS" title={lineup.title}>
         <Grid container spacing={{ xs: 2, md: 2.5 }}>
-          {products.map((p) => (
+          {lineup.order.flatMap((slug) => getProduct(slug) ?? []).map((p) => (
             <Grid key={p.slug} size={{ xs: 12, sm: 6, md: 3 }}>
               <ProductCard product={p} />
             </Grid>

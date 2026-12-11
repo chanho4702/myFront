@@ -125,7 +125,7 @@ export function WikiMock() {
         <Stack spacing={1}>
           {line('88%')}
           <Box sx={{ position: 'relative', display: 'inline-block', width: '64%' }}>
-            <Box sx={{ height: 7, borderRadius: 999, bgcolor: (t) => `rgba(${pal(t).warning.mainChannel} / 0.5)` }} />
+            <Box sx={{ height: 7, borderRadius: 999, bgcolor: (t) => `rgba(${pal(t).secondary.mainChannel} / 0.55)` }} />
           </Box>
           {line('40%')}
         </Stack>
@@ -158,13 +158,20 @@ export function WikiMock() {
   );
 }
 
-function IssueCard({ keyText, w, priority }: { keyText: string; w: string; priority: 'error' | 'warning' | 'success' }) {
+/**
+ * 우선순위 점. 팔레트 안에서만 그린다(2026-12-11 팔레트 — 초록·빨강 장식 금지):
+ * 높음 = 노랑 포인트, 보통 = 연보라, 낮음 = 옅은 잉크. 일러스트라 전부 aria-hidden 이다.
+ */
+type Priority = 'high' | 'mid' | 'low';
+const priorityDot = (p: Priority) => (p === 'high' ? 'secondary.main' : p === 'mid' ? 'primary.main' : ink(0.28));
+
+function IssueCard({ keyText, w, priority }: { keyText: string; w: string; priority: Priority }) {
   return (
     <Box sx={{ p: 1, borderRadius: '6px', border: '1px solid', borderColor: 'divider', bgcolor: 'background.default' }}>
       {line(w, true)}
       <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mt: 1 }}>
         <Typography sx={{ fontFamily: MONO, fontSize: 9, color: 'text.secondary', lineHeight: 1 }}>{keyText}</Typography>
-        <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: `${priority}.main` }} />
+        <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: priorityDot(priority) }} />
       </Stack>
     </Box>
   );
@@ -172,10 +179,10 @@ function IssueCard({ keyText, w, priority }: { keyText: string; w: string; prior
 
 /** WorkTrack — 칸반 보드 3열 + 상단 스프린트 바. */
 export function AlmMock() {
-  const columns: { name: string; cards: { k: string; w: string; p: 'error' | 'warning' | 'success' }[] }[] = [
-    { name: 'TO DO', cards: [{ k: 'PLT-41', w: '80%', p: 'warning' }, { k: 'PLT-42', w: '60%', p: 'success' }, { k: 'PLT-45', w: '72%', p: 'success' }] },
-    { name: 'IN PROGRESS', cards: [{ k: 'PLT-38', w: '88%', p: 'error' }, { k: 'PLT-40', w: '55%', p: 'warning' }] },
-    { name: 'DONE', cards: [{ k: 'PLT-31', w: '66%', p: 'success' }, { k: 'PLT-35', w: '78%', p: 'success' }, { k: 'PLT-36', w: '50%', p: 'warning' }] },
+  const columns: { name: string; cards: { k: string; w: string; p: Priority }[] }[] = [
+    { name: 'TO DO', cards: [{ k: 'PLT-41', w: '80%', p: 'mid' }, { k: 'PLT-42', w: '60%', p: 'low' }, { k: 'PLT-45', w: '72%', p: 'low' }] },
+    { name: 'IN PROGRESS', cards: [{ k: 'PLT-38', w: '88%', p: 'high' }, { k: 'PLT-40', w: '55%', p: 'mid' }] },
+    { name: 'DONE', cards: [{ k: 'PLT-31', w: '66%', p: 'low' }, { k: 'PLT-35', w: '78%', p: 'low' }, { k: 'PLT-36', w: '50%', p: 'mid' }] },
   ];
   return (
     <Window title="/alm/projects/PLT/board" minHeight={300}>
@@ -208,7 +215,7 @@ export function AlmMock() {
 
 /** 에이전트 활동 한 줄 — 왼쪽에 MCP 도구 이름(모노), 오른쪽에 남은 기록. */
 function ToolRow({ tool, result, state }: { tool: string; result: string; state: 'done' | 'active' | 'wait' }) {
-  const dot = state === 'done' ? 'success.main' : state === 'active' ? 'primary.main' : ink(0.28);
+  const dot = state === 'done' ? 'primary.main' : state === 'active' ? 'secondary.main' : ink(0.28);
   return (
     <Stack direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
       <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: dot, mt: '5px', flexShrink: 0 }} />
@@ -259,7 +266,7 @@ export function AgentMock() {
         </Box>
         <Box sx={{ p: { xs: 1.75, md: 2.25 }, display: 'flex', flexDirection: 'column', gap: 1.25, minWidth: 0 }}>
           <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary' }}>남은 기록</Typography>
-          <IssueCard keyText="PLT-47" w="78%" priority="warning" />
+          <IssueCard keyText="PLT-47" w="78%" priority="mid" />
           {/* 위키 보고서 카드 */}
           <Box sx={{ p: 1.25, borderRadius: '6px', border: '1px solid', borderColor: 'divider', bgcolor: 'background.default' }}>
             {line('72%', true)}
@@ -342,59 +349,6 @@ export function PlatformMock() {
           <Node label="OpenSearch" />
           <Node label="Loki · Grafana" />
         </Stack>
-      </Box>
-    </Window>
-  );
-}
-
-/** 히어로용 — 위키 문서와 이슈 목록이 한 창에 나란히. "한 곳에서"를 그림으로. */
-export function WorkspaceMock() {
-  return (
-    <Window title="chanho · 한 번 로그인, 문서와 이슈를 한 창에서" minHeight={{ xs: 260, md: 420 }}>
-      <Box sx={{ width: 150, flexShrink: 0, borderRight: '1px solid', borderColor: 'divider', p: 1.25, display: { xs: 'none', md: 'block' } }}>
-        <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', px: 1, pb: 1.5 }}>
-          <Box sx={{ width: 16, height: 16, borderRadius: '4px', bgcolor: 'primary.main' }} />
-          {line(56, true)}
-        </Stack>
-        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pb: 0.5 }}>WorkPage</Typography>
-        <TreeRow depth={0} w={70} active />
-        <TreeRow depth={1} w={54} />
-        <TreeRow depth={1} w={62} />
-        <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', px: 1, pt: 1.5, pb: 0.5 }}>WorkTrack</Typography>
-        <TreeRow depth={0} w={64} />
-        <TreeRow depth={1} w={48} />
-        <TreeRow depth={1} w={58} />
-      </Box>
-      <Box sx={{ flexGrow: 1, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1.3fr 1fr' }, minWidth: 0 }}>
-        <Box sx={{ p: { xs: 2, md: 3 }, borderRight: { sm: '1px solid' }, borderColor: { sm: 'divider' } }}>
-          <Box sx={{ height: 18, width: '60%', borderRadius: 1, bgcolor: ink(0.34), mb: 2.5 }} />
-          <Stack spacing={1.1}>
-            {line('94%')}
-            {line('82%')}
-            {line('88%')}
-            {line('60%')}
-          </Stack>
-          <Box sx={{ mt: 2.5, p: 1.5, borderRadius: '6px', border: '1px solid', borderColor: 'divider', bgcolor: brand(0.06) }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Box sx={{ width: 10, height: 10, borderRadius: '2px', bgcolor: 'primary.main' }} />
-              <Typography sx={{ fontFamily: MONO, fontSize: 10, color: 'primary.main', lineHeight: 1 }}>PLT-38</Typography>
-              {line(90)}
-            </Stack>
-          </Box>
-          <Stack spacing={1.1} sx={{ mt: 2.5 }}>
-            {line('76%')}
-            {line('90%')}
-          </Stack>
-        </Box>
-        <Box sx={{ p: { xs: 2, md: 2.5 }, display: { xs: 'none', sm: 'block' } }}>
-          <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.1em', color: 'text.secondary', mb: 1.25 }}>SPRINT 12 · 이번 주</Typography>
-          <Stack spacing={1}>
-            <IssueCard keyText="PLT-38" w="82%" priority="error" />
-            <IssueCard keyText="PLT-40" w="58%" priority="warning" />
-            <IssueCard keyText="PLT-41" w="70%" priority="success" />
-            <IssueCard keyText="PLT-42" w="64%" priority="success" />
-          </Stack>
-        </Box>
       </Box>
     </Window>
   );

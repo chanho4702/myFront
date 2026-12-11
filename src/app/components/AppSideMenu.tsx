@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { Link as RouterLink } from 'react-router-dom';
 import Link from '@mui/material/Link';
 import BrandLogo from '../../site/components/BrandLogo';
-import { BRAND } from '../../site/content';
+import { MARK_NAME } from '../../site/content';
 import AppOptionsMenu from './AppOptionsMenu';
 import AppMenuContent from './AppMenuContent';
 import { useAuth } from '../../auth';
@@ -46,7 +46,7 @@ export default function AppSideMenu({ onLogout }: { onLogout: () => void }) {
         견본이라 뺐다. 대신 공개 사이트와 같은 로고를 두어 포털에서도 브랜드가 하나로 보이고 소개 홈으로 돌아갈 수 있다.
       */}
       <Box sx={{ display: 'flex', alignItems: 'center', minHeight: 64, mt: 'var(--template-frame-height, 0px)', px: 2.5 }}>
-        <Link component={RouterLink} to="/" aria-label={`${BRAND} 홈으로`} sx={{ display: 'flex', '&::before': { display: 'none' } }}>
+        <Link component={RouterLink} to="/" aria-label={`${MARK_NAME} 홈으로`} sx={{ display: 'flex', '&::before': { display: 'none' } }}>
           <BrandLogo />
         </Link>
       </Box>

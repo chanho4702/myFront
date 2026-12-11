@@ -12,7 +12,7 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import ColorModeMenu from '../../app/components/ColorModeMenu';
 import { HEADER_H } from '../ui';
-import { BRAND, BRAND_TAGLINE, GITHUB_URL, START_URL, hero } from '../content';
+import { MARK_NAME, BRAND_TAGLINE, GITHUB_URL, START_URL, hero } from '../content';
 import BrandLogo from './BrandLogo';
 
 /** `to` 는 라우터 내부, `href` 는 라우터 밖 형제 앱(/docs/ 같은 별도 SPA)으로의 전체 페이지 이동. */
@@ -78,7 +78,7 @@ export default function SiteHeader() {
               component={RouterLink}
               to="/"
               underline="none"
-              aria-label={`${BRAND} 홈 — ${BRAND_TAGLINE}`}
+              aria-label={`${MARK_NAME} 홈 — ${BRAND_TAGLINE}`}
               sx={{ display: 'flex', '&::before': { display: 'none' } }}
             >
               <BrandLogo />

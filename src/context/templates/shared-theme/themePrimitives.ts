@@ -30,33 +30,43 @@ const defaultTheme = createTheme();
 
 const customShadows: Shadows = [...defaultTheme.shadows];
 
-// 스틸 블루 브랜드 램프 — @chanho 디자인 시스템(packages/tokens palette.ts)의 blue 스케일과 동일.
-// alm-front / wiki-front 형제 프로젝트와 브랜드 색을 맞추기 위해 hex 로 교체(MUI 는 hex 허용).
+// Work 브랜드 연보라 램프(2026-12-11 확정 팔레트). 300 = 연보라 #8FAEFF(남색 바탕 위 주 강조색),
+// 500 = 짙은 연보라 #4F63D8(밝은 바탕 위 글자·링크 — #8FAEFF 는 밝은 바탕에서 대비 1.99:1 이라 글자로 쓰지 않는다).
+// 나머지 단계는 두 값 사이·바깥을 보간한 파생값이다.
 export const brand = {
-  50: '#EAF2FC',
-  100: '#D3E3F8',
-  200: '#A6C8F1',
-  300: '#6FA5E7',
-  400: '#3F84DC',
-  500: '#1B66C9',
-  600: '#124FA3',
-  700: '#0C3B7D',
-  800: '#082A5C',
-  900: '#051D40',
+  50: '#EEF1FF',
+  100: '#DDE4FF',
+  200: '#BFCEFF',
+  300: '#8FAEFF',
+  400: '#7088EE',
+  500: '#4F63D8',
+  600: '#4152B8',
+  700: '#344194',
+  800: '#283270',
+  900: '#1C2350',
 };
 
-// 쿨 그레이 — 디자인 시스템 gray 스케일(50–900) 매핑.
+// 웜 그레이 — 흰색 #F6F5F1(50)·두 번째 밝은 바탕 #ECEAE3(100)·선 #D6D3CA(200)·본문 #4A5363(600)·남색 #121826(900)
+// 에서 파생. 순백(#fff) 대신 50 이 가장 밝은 바탕이다.
 export const gray = {
-  50: '#F7F8FA',
-  100: '#EFF1F4',
-  200: '#DFE3E8',
-  300: '#C4CAD3',
-  400: '#9AA3B0',
-  500: '#707A89',
-  600: '#525D6E',
-  700: '#3A4453',
-  800: '#252E3B',
-  900: '#141B25',
+  50: '#F6F5F1',
+  100: '#ECEAE3',
+  200: '#D6D3CA',
+  300: '#BDBAB0',
+  400: '#9A9FA9',
+  500: '#646B79',
+  600: '#4A5363',
+  700: '#343C4C',
+  800: '#222A3A',
+  900: '#121826',
+};
+
+// 노랑 포인트 #F2A24C(배지·작은 강조·보조 CTA). 그 위 글자는 남색(gray[900]) — 8.48:1.
+export const yellow = {
+  light: '#F7C48A',
+  main: '#F2A24C',
+  dark: '#C77F2E',
+  contrastText: '#121826',
 };
 
 // success — 디자인 시스템 green 계열(500 #17824F / 다크 400 #4CB782). 50·200·800 은 램프 보간.
@@ -73,16 +83,16 @@ export const green = {
   900: '#143A28',
 };
 
-// warning — 디자인 시스템 orange 계열(500 #A05E03 / 다크 400 #E2A33D). 50·200·800 은 램프 보간.
+// warning — 노랑 #F2A24C(400) 계열. 밝은 바탕 위 글자로 쓰는 500 은 대비 4.5:1 을 넘기게 짙게 파생(#A0600F, 4.61:1).
 export const orange = {
-  50: '#FDF6E9',
-  100: '#FBEED8',
-  200: '#F5D9A3',
-  300: '#EDB95F',
-  400: '#E2A33D',
-  500: '#A05E03',
-  600: '#7F4B02',
-  700: '#603902',
+  50: '#FDF4E9',
+  100: '#FBE8D2',
+  200: '#F7D2A6',
+  300: '#F5BA79',
+  400: '#F2A24C',
+  500: '#A0600F',
+  600: '#83500E',
+  700: '#66400D',
   800: '#4E3111',
   900: '#3E2A10',
 };
@@ -111,36 +121,37 @@ export const getDesignTokens = (mode: PaletteMode) => {
     palette: {
       mode,
       primary: {
-        light: brand[200],
-        main: brand[500], // 라이트: 브랜드 스텝 #1B66C9
+        light: brand[300],
+        main: brand[500], // 라이트: 짙은 연보라 #4F63D8 (#F6F5F1 위 4.69:1)
         dark: brand[700],
-        contrastText: brand[50],
-        ...(mode === 'dark' && {
-          contrastText: brand[50],
-          light: brand[300],
-          main: brand[400], // 다크: 한 단계 밝은 브랜드 스텝 #3F84DC
-          dark: brand[700],
-        }),
-      },
-      info: {
-        light: brand[100],
-        main: brand[300],
-        dark: brand[600],
         contrastText: gray[50],
         ...(mode === 'dark' && {
-          contrastText: brand[300],
-          light: brand[500],
-          main: brand[700],
-          dark: brand[900],
+          contrastText: gray[900],
+          light: brand[200],
+          main: brand[300], // 다크: 연보라 #8FAEFF (#121826 위 8.16:1)
+          dark: brand[500],
+        }),
+      },
+      secondary: { ...yellow },
+      info: {
+        light: brand[100],
+        main: brand[500],
+        dark: brand[700],
+        contrastText: gray[50],
+        ...(mode === 'dark' && {
+          contrastText: gray[900],
+          light: brand[200],
+          main: brand[300],
+          dark: brand[500],
         }),
       },
       warning: {
         light: orange[300],
-        main: orange[500], // 라이트: #A05E03
+        main: orange[500], // 라이트: #A0600F
         dark: orange[800],
         ...(mode === 'dark' && {
           light: orange[300],
-          main: orange[400], // 다크: #E2A33D
+          main: orange[400], // 다크: 노랑 #F2A24C
           dark: orange[700],
         }),
       },
@@ -167,21 +178,21 @@ export const getDesignTokens = (mode: PaletteMode) => {
       grey: {
         ...gray,
       },
-      divider: mode === 'dark' ? alpha(gray[700], 0.6) : alpha(gray[300], 0.4),
+      divider: mode === 'dark' ? alpha(gray[700], 0.8) : gray[200],
       background: {
-        default: '#FFFFFF',
+        default: gray[50],
         paper: gray[50],
-        ...(mode === 'dark' && { default: '#14181F', paper: '#1D232C' }),
+        ...(mode === 'dark' && { default: gray[900], paper: '#1A2130' }),
       },
       text: {
-        primary: gray[800],
+        primary: gray[900],
         secondary: gray[600],
-        warning: orange[400],
-        ...(mode === 'dark' && { primary: '#E7EAEF', secondary: gray[400] }),
+        warning: orange[500],
+        ...(mode === 'dark' && { primary: gray[50], secondary: gray[400], warning: orange[400] }),
       },
       action: {
-        hover: alpha(gray[200], 0.2),
-        selected: `${alpha(gray[200], 0.3)}`,
+        hover: alpha(gray[200], 0.35),
+        selected: `${alpha(gray[200], 0.5)}`,
         ...(mode === 'dark' && {
           hover: alpha(gray[600], 0.2),
           selected: alpha(gray[600], 0.3),
@@ -245,24 +256,27 @@ export const getDesignTokens = (mode: PaletteMode) => {
   };
 };
 
+// 남색 #121826 · 연보라 #8FAEFF(다크 강조)/#4F63D8(라이트 글자·링크) · 노랑 #F2A24C(포인트) · 흰색 #F6F5F1 (2026-12-11 확정).
+// 성공·오류(초록·빨강)는 앱의 폼 검증·상태 표시처럼 상태를 꼭 나타내야 하는 곳의 기능색으로만 남긴다 — 공개 사이트 장식에는 쓰지 않는다.
 export const colorSchemes = {
   light: {
     palette: {
       primary: {
-        light: brand[200],
-        main: brand[500], // 브랜드 스텝 #1B66C9
+        light: brand[300],
+        main: brand[500], // 짙은 연보라 #4F63D8 — #F6F5F1 위 4.69:1
         dark: brand[700],
-        contrastText: brand[50],
+        contrastText: gray[50],
       },
+      secondary: { ...yellow },
       info: {
         light: brand[100],
-        main: brand[300],
-        dark: brand[600],
+        main: brand[500],
+        dark: brand[700],
         contrastText: gray[50],
       },
       warning: {
         light: orange[300],
-        main: orange[500], // #A05E03
+        main: orange[500], // #A0600F
         dark: orange[800],
       },
       error: {
@@ -278,41 +292,42 @@ export const colorSchemes = {
       grey: {
         ...gray,
       },
-      divider: alpha(gray[300], 0.4),
+      divider: gray[200], // 선 #D6D3CA
       background: {
-        default: '#FFFFFF',
+        default: gray[50], // 흰색 #F6F5F1 (순백 대신)
         paper: gray[50],
       },
       text: {
-        primary: gray[800],
-        secondary: gray[600],
-        warning: orange[400],
+        primary: gray[900], // 남색 #121826
+        secondary: gray[600], // 본문 회색 #4A5363 — #F6F5F1 위 7.11:1
+        warning: orange[500],
       },
       action: {
-        hover: alpha(gray[200], 0.2),
-        selected: `${alpha(gray[200], 0.3)}`,
+        hover: alpha(gray[200], 0.35),
+        selected: `${alpha(gray[200], 0.5)}`,
       },
       baseShadow:
-        'hsla(220, 30%, 5%, 0.07) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.07) 0px 8px 16px -5px',
+        'hsla(222, 36%, 11%, 0.07) 0px 4px 16px 0px, hsla(222, 36%, 11%, 0.07) 0px 8px 16px -5px',
     },
   },
   dark: {
     palette: {
       primary: {
-        contrastText: brand[50],
-        light: brand[300],
-        main: brand[400], // 한 단계 밝은 브랜드 스텝 #3F84DC
-        dark: brand[700],
+        contrastText: gray[900], // 연보라 위 글자는 남색
+        light: brand[200],
+        main: brand[300], // 연보라 #8FAEFF — #121826 위 8.16:1
+        dark: brand[500],
       },
+      secondary: { ...yellow },
       info: {
-        contrastText: brand[300],
-        light: brand[500],
-        main: brand[700],
-        dark: brand[900],
+        contrastText: gray[900],
+        light: brand[200],
+        main: brand[300],
+        dark: brand[500],
       },
       warning: {
         light: orange[300],
-        main: orange[400], // #E2A33D
+        main: orange[400], // 노랑 #F2A24C
         dark: orange[700],
       },
       error: {
@@ -328,21 +343,21 @@ export const colorSchemes = {
       grey: {
         ...gray,
       },
-      divider: alpha(gray[700], 0.6),
+      divider: alpha(gray[700], 0.8),
       background: {
-        default: '#14181F',
-        paper: '#1D232C',
+        default: gray[900], // 남색 #121826
+        paper: '#1A2130', // 남색 한 단계 위 표면(그림자 대신 레이어 밝기)
       },
       text: {
-        primary: '#E7EAEF',
-        secondary: gray[400],
+        primary: gray[50],
+        secondary: gray[400], // #9A9FA9 — #121826 위 6.68:1
       },
       action: {
         hover: alpha(gray[600], 0.2),
         selected: alpha(gray[600], 0.3),
       },
       baseShadow:
-        'hsla(220, 30%, 5%, 0.7) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.8) 0px 8px 16px -5px',
+        'hsla(222, 36%, 5%, 0.7) 0px 4px 16px 0px, hsla(222, 36%, 8%, 0.8) 0px 8px 16px -5px',
     },
   },
 };

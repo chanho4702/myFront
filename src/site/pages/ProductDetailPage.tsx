@@ -17,10 +17,24 @@ import { GridSection, HairlineCard, SpecTable, MONO, ANCHOR_OFFSET } from '../ui
 import { getProduct, type Product, type Scenario, type SetupStep } from '../content';
 import { useSeo, productJsonLd } from '../seo';
 import NotFoundPage from '../../app/pages/NotFoundPage';
+import { WordmarkImage, productWordmark } from '../components/BrandLogo';
 
 /** CSS 변수 모드라 팔레트 값에 alpha() 를 씌우면 스킴을 안 따라간다 — 채널 변수로 만든다. */
 const ink = (a: number) => (t: Theme) => `rgba(${t.vars!.palette.text.primaryChannel} / ${a})`; // AppTheme 은 항상 cssVariables 모드
 const brand = (a: number) => (t: Theme) => `rgba(${t.vars!.palette.primary.mainChannel} / ${a})`;
+
+/** 화면에서는 숨기고 접근성 트리·텍스트 추출에는 남기는 스타일(MUI visuallyHidden 과 같은 규칙). */
+const visuallyHidden = {
+  border: 0,
+  clip: 'rect(0 0 0 0)',
+  height: '1px',
+  margin: '-1px',
+  overflow: 'hidden',
+  padding: 0,
+  position: 'absolute',
+  whiteSpace: 'nowrap',
+  width: '1px',
+} as const;
 
 /**
  * 도구 흐름 한 줄. `~…~` 로 감싼 항목은 MCP 도구가 아니라 사람의 작업이나 다른 경로라는 뜻이라
@@ -167,6 +181,7 @@ function ProductDetail({ product }: { product: Product }) {
     섹션 번호는 세어서 붙인다 — 제품마다 있는 섹션이 다른데 번호를 손으로 박으면
     시나리오가 없는 제품에서 01 다음에 04 가 오는 식으로 어긋난다.
   */
+  const mark = productWordmark(product.slug);
   let n = 0;
   const idx = () => String(++n).padStart(2, '0');
 
@@ -176,8 +191,21 @@ function ProductDetail({ product }: { product: Product }) {
         <Button component={RouterLink} to="/products" startIcon={<ArrowBackRoundedIcon />} sx={{ color: 'text.secondary', mb: 3, ml: -1 }}>
           제품
         </Button>
-        <Typography component="h1" sx={{ fontWeight: 800, letterSpacing: '-0.03em', fontSize: 'clamp(2rem, 5.5vw, 3.2rem)', lineHeight: 1.1, mb: 2 }}>
-          {product.name}
+        {/*
+          제목 자리는 제품 워드마크. 그림은 장식(alt 빈 값)이고 제품명은 시각적으로 숨긴 글자로 H1 안에 둔다 —
+          스크린리더·크롤러·프리렌더의 H1 검사(태그를 벗긴 글자)가 전부 같은 제품명을 읽는다.
+        */}
+        <Typography component="h1" sx={{ fontWeight: 800, letterSpacing: '-0.03em', fontSize: 'clamp(2rem, 5.5vw, 3.2rem)', lineHeight: 1.1, mb: 3 }}>
+          {mark ? (
+            <>
+              <WordmarkImage name={mark} height={56} />
+              <Box component="span" sx={visuallyHidden}>
+                {product.name}
+              </Box>
+            </>
+          ) : (
+            product.name
+          )}
         </Typography>
         <Typography sx={{ color: 'text.secondary', maxWidth: 680, fontSize: '1.1rem', lineHeight: 1.7 }}>
           {product.summary}
@@ -228,7 +256,7 @@ function ProductDetail({ product }: { product: Product }) {
           index={idx()}
           label="SCENARIOS"
           title="이렇게 씁니다"
-          caption="에이전트에게 무엇을 맡길 수 있는지, 그때 어떤 도구를 어떤 순서로 밟는지, 사람이 어디서 판단하는지를 한 장에 담았습니다. 파란 칩은 실제 MCP 도구 이름입니다."
+          caption="에이전트에게 무엇을 맡길 수 있는지, 그때 어떤 도구를 어떤 순서로 밟는지, 사람이 어디서 판단하는지를 한 장에 담았습니다. 강조색 칩은 실제 MCP 도구 이름입니다."
         >
           <Grid container spacing={{ xs: 2, md: 2.5 }}>
             {product.scenarios.map((s) => (
