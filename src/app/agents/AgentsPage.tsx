@@ -348,7 +348,7 @@ export default function AgentsPage() {
             mb: 4,
           }}
         >
-          <SmartToyRoundedIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
+          <SmartToyRoundedIcon sx={{ fontSize: 48, color: 'text.secondary' }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             아직 페르소나가 없습니다
           </Typography>
@@ -419,6 +419,8 @@ export default function AgentsPage() {
                           <Button
                             size="small"
                             variant={isSelected ? 'contained' : 'text'}
+                            // 줄이 바뀌면 흰 글자가 고정 높이 버튼 밖(밝은 행 바탕)으로 넘쳐 안 보인다.
+                            sx={{ whiteSpace: 'nowrap' }}
                             onClick={() => setSelectedSlug(persona.slug)}
                           >
                             토큰 {count}개

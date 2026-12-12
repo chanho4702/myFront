@@ -171,7 +171,7 @@ export default function BoardListPage() {
             gap: 1.5,
           }}
         >
-          <SearchOffRoundedIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
+          <SearchOffRoundedIcon sx={{ fontSize: 48, color: 'text.secondary' }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             «{query}»에 맞는 글이 없습니다
           </Typography>
@@ -195,7 +195,7 @@ export default function BoardListPage() {
             gap: 1.5,
           }}
         >
-          <ForumOutlinedIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
+          <ForumOutlinedIcon sx={{ fontSize: 48, color: 'text.secondary' }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             아직 등록된 글이 없습니다
           </Typography>

@@ -187,7 +187,7 @@ export default function TokensPage() {
             gap: 1.5,
           }}
         >
-          <VpnKeyOutlinedIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
+          <VpnKeyOutlinedIcon sx={{ fontSize: 48, color: 'text.secondary' }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             아직 발급한 토큰이 없습니다
           </Typography>

@@ -281,7 +281,7 @@ export function AgentMock() {
           </Box>
           {/* 승인 게이트 — 사람이 판단하는 자리 */}
           <Box sx={{ mt: 'auto', p: 1.25, borderRadius: '6px', border: '1px dashed', borderColor: 'primary.main', bgcolor: brand(0.06) }}>
-            <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.08em', color: 'primary.main', mb: 1 }}>승인 게이트</Typography>
+            <Typography sx={{ fontFamily: MONO, fontSize: 9, letterSpacing: '0.08em', color: 'text.accent', mb: 1 }}>승인 게이트</Typography>
             <Stack direction="row" spacing={0.75}>
               <Box sx={{ height: 18, flexGrow: 1, borderRadius: 999, bgcolor: 'primary.main' }} />
               <Box sx={{ height: 18, width: 42, borderRadius: 999, border: '1px solid', borderColor: 'divider' }} />

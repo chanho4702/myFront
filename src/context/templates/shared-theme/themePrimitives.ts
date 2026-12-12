@@ -71,28 +71,30 @@ export const yellow = {
   contrastText: '#121826',
 };
 
-// success — 디자인 시스템 green 계열(500 #17824F / 다크 400 #4CB782). 50·200·800 은 램프 보간.
+// success — 디자인 시스템 green 계열(다크 400 #4CB782). 50·200·800 은 램프 보간.
+// 500 은 DS 값 #17824F 에서 명도만 낮춘 #167B4B — #F8F9FB 5.02 · #F0F2F6 4.72 · 선택된 표 행(#EBEDF8) 4.54:1.
 export const green = {
   50: '#EAF7F0',
   100: '#DFF2E8',
   200: '#A8DEC0',
   300: '#63C68F',
   400: '#4CB782',
-  500: '#17824F',
+  500: '#167B4B',
   600: '#12693F',
   700: '#0E5232',
   800: '#0E4429',
   900: '#143A28',
 };
 
-// warning — 노랑 #F2A24C(400) 계열. 밝은 바탕 위 글자로 쓰는 500 은 대비 4.5:1 을 넘기게 짙게 파생(#A0600F, 4.61:1).
+// warning — 노랑 #F2A24C(400) 계열. 밝은 바탕 위 글자로 쓰는 500 은 대비 4.5:1 을 넘기게
+// 짙게 파생(#9B5D0F — #F8F9FB 5.03 · #F0F2F6 4.72 · 선택된 표 행(#EBEDF8) 4.54:1).
 export const orange = {
   50: '#FDF4E9',
   100: '#FBE8D2',
   200: '#F7D2A6',
   300: '#F5BA79',
   400: '#F2A24C',
-  500: '#A0600F',
+  500: '#9B5D0F',
   600: '#83500E',
   700: '#66400D',
   800: '#4E3111',
@@ -131,7 +133,7 @@ export const getDesignTokens = (mode: PaletteMode) => {
           contrastText: gray[900],
           light: brand[200],
           main: brand[300], // 다크: 연보라 #8FAEFF (#121826 위 8.16:1)
-          dark: brand[500],
+          dark: brand[400],
         }),
       },
       secondary: { ...yellow },
@@ -144,12 +146,12 @@ export const getDesignTokens = (mode: PaletteMode) => {
           contrastText: gray[900],
           light: brand[200],
           main: brand[300],
-          dark: brand[500],
+          dark: brand[400],
         }),
       },
       warning: {
         light: orange[300],
-        main: orange[500], // 라이트: #A0600F
+        main: orange[500], // 라이트: #9B5D0F
         dark: orange[800],
         ...(mode === 'dark' && {
           light: orange[300],
@@ -169,7 +171,7 @@ export const getDesignTokens = (mode: PaletteMode) => {
       },
       success: {
         light: green[300],
-        main: green[500], // 라이트: #17824F
+        main: green[500], // 라이트: #167B4B
         dark: green[800],
         ...(mode === 'dark' && {
           light: green[300],
@@ -190,7 +192,13 @@ export const getDesignTokens = (mode: PaletteMode) => {
         primary: gray[900],
         secondary: gray[600],
         warning: orange[500],
-        ...(mode === 'dark' && { primary: gray[50], secondary: gray[400], warning: orange[400] }),
+        accent: brand[600],
+        ...(mode === 'dark' && {
+          primary: gray[50],
+          secondary: gray[400],
+          warning: orange[400],
+          accent: brand[200],
+        }),
       },
       action: {
         hover: alpha(gray[200], 0.35),
@@ -198,6 +206,8 @@ export const getDesignTokens = (mode: PaletteMode) => {
         ...(mode === 'dark' && {
           hover: alpha(gray[600], 0.2),
           selected: alpha(gray[600], 0.3),
+          selectedOpacity: 0.1,
+          hoverOpacity: 0.04,
         }),
       },
     },
@@ -278,7 +288,7 @@ export const colorSchemes = {
       },
       warning: {
         light: orange[300],
-        main: orange[500], // #A0600F
+        main: orange[500], // #9B5D0F
         dark: orange[800],
       },
       error: {
@@ -288,7 +298,7 @@ export const colorSchemes = {
       },
       success: {
         light: green[300],
-        main: green[500], // #17824F
+        main: green[500], // #167B4B
         dark: green[800],
       },
       grey: {
@@ -303,6 +313,8 @@ export const colorSchemes = {
         primary: gray[900], // 남색 #121826
         secondary: gray[600], // 본문 회색 #4A5363 — #F8F9FB 위 7.36:1
         warning: orange[500],
+        // 옅은 연보라 칩·상자(primary 6~16% 바탕) 위의 강조 글자. #4F63D8 은 그 위에서 4.37:1 이라 한 단계 짙은 600 을 쓴다.
+        accent: brand[600],
       },
       action: {
         hover: alpha(gray[200], 0.35),
@@ -318,14 +330,14 @@ export const colorSchemes = {
         contrastText: gray[900], // 연보라 위 글자는 남색
         light: brand[200],
         main: brand[300], // 연보라 #8FAEFF — #121826 위 8.16:1
-        dark: brand[500],
+        dark: brand[400], // 아바타 바탕 등 — 남색 글자(contrastText)와 5.44:1 (500 은 3.47:1 미달)
       },
       secondary: { ...yellow },
       info: {
         contrastText: gray[900],
         light: brand[200],
         main: brand[300],
-        dark: brand[500],
+        dark: brand[400],
       },
       warning: {
         light: orange[300],
@@ -353,10 +365,14 @@ export const colorSchemes = {
       text: {
         primary: gray[50],
         secondary: gray[400], // #9A9FA9 — #121826 위 6.68:1
+        accent: brand[200],
       },
       action: {
         hover: alpha(gray[600], 0.2),
         selected: alpha(gray[600], 0.3),
+        // 선택된 표 행의 연보라 농도. 기본 0.16 이면 보조 글자(#9A9FA9)가 4.40:1 로 떨어진다.
+        selectedOpacity: 0.1,
+        hoverOpacity: 0.04,
       },
       baseShadow:
         'hsla(222, 36%, 5%, 0.7) 0px 4px 16px 0px, hsla(222, 36%, 8%, 0.8) 0px 8px 16px -5px',

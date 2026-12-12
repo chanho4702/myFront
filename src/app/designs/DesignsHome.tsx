@@ -43,7 +43,7 @@ export default function DesignsHome() {
             gap: 1.5,
           }}
         >
-          <ArticleOutlinedIcon sx={{ fontSize: 48, color: 'text.disabled' }} />
+          <ArticleOutlinedIcon sx={{ fontSize: 48, color: 'text.secondary' }} />
           <Typography variant="h6" sx={{ fontWeight: 600 }}>
             아직 등록된 문서가 없습니다
           </Typography>
