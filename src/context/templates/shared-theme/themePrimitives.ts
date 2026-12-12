@@ -320,6 +320,8 @@ export const colorSchemes = {
         hover: alpha(gray[200], 0.35),
         selected: `${alpha(gray[200], 0.5)}`,
       },
+      // 글자 아바타 기본 바탕(MUI 기본은 gray[400], 2.52:1) — 흰 글자와 5.09:1. 컴포넌트 override 로 두면 화면의 sx 를 이긴다.
+      Avatar: { defaultBg: gray[500] },
       baseShadow:
         'hsla(222, 36%, 11%, 0.07) 0px 4px 16px 0px, hsla(222, 36%, 11%, 0.07) 0px 8px 16px -5px',
     },
@@ -374,6 +376,7 @@ export const colorSchemes = {
         selectedOpacity: 0.1,
         hoverOpacity: 0.04,
       },
+      Avatar: { defaultBg: gray[400] }, // MUI 기본은 gray[600], 2.29:1 — 남색 글자와 6.68:1
       baseShadow:
         'hsla(222, 36%, 5%, 0.7) 0px 4px 16px 0px, hsla(222, 36%, 8%, 0.8) 0px 8px 16px -5px',
     },

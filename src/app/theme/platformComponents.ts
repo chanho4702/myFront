@@ -215,15 +215,6 @@ export const platformComponents: Components<Theme> = {
       paper: { backgroundImage: 'none' },
     },
   },
-  /* 글자 아바타. 원본 기본색은 라이트 2.52:1·다크 2.29:1 — 라이트는 gray[500](5.09:1), 다크는 gray[400](6.68:1) 바탕. */
-  MuiAvatar: {
-    styleOverrides: {
-      colorDefault: ({ theme }) => ({
-        backgroundColor: gray[500],
-        ...theme.applyStyles('dark', { backgroundColor: gray[400] }),
-      }),
-    },
-  },
   MuiChip: {
     ...baseChip,
     styleOverrides: {
